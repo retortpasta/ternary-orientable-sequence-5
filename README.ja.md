@@ -6,6 +6,8 @@
 
 Mitchell と Wild は周期93の構成を発表し、2026年8月改訂の論文の表4には下限93・上限99を掲載しています。ここでは、どの円形列でも94文字以上は不可能であることを数え上げで証明し、上限を93に一致させます。英語の完全な証明と独立の検算法も収録しています。[論文の表4](https://arxiv.org/pdf/2603.18646v2#page=30) · [周期93を報告した論文](https://doi.org/10.1007/s00236-026-00528-z) · [Proof in English](PROOF.md)
 
+**著者**　[Yusuke Saito](https://github.com/retortpasta)
+
 ## 周期93の具体例
 
 ```text
@@ -43,3 +45,14 @@ python3 verify.py
 Witness: period 93, distinct position-direction readings 186
 Exact maximum period: 93
 ```
+
+## ライセンスとクレジット
+
+Copyright © 2026 Yusuke Saito.
+
+| 対象 | ライセンス |
+|---|---|
+| Python・Leanのソースコード、Lakeのビルド設定・ツールチェーン指定、GitHub Actionsの設定 | [MIT License](LICENSE) |
+| 研究ノート（LaTeX・PDF）、Markdown文書、具体例のテキスト、引用情報 | [クリエイティブ・コモンズ 表示 4.0 国際](LICENSE-docs) |
+
+研究ノートのクレジット表記例は「Yusuke Saito, *The maximum period of a ternary orientable sequence of order five* (2026), [出典](https://github.com/retortpasta/ternary-orientable-sequence-5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)」です。

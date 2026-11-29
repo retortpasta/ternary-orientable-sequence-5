@@ -6,7 +6,7 @@
 
 [![Verify the certificates](https://github.com/retortpasta/ternary-orientable-sequence-5/actions/workflows/verify.yml/badge.svg)](https://github.com/retortpasta/ternary-orientable-sequence-5/actions/workflows/verify.yml)
 
-**Maintainer** — [retortpasta](https://github.com/retortpasta)  
+**Author** — [Yusuke Saito](https://github.com/retortpasta)  
 **First published** — 29 November 2026  
 **Status** — Research note, awaiting peer review.
 
@@ -48,3 +48,14 @@ The [verification record](STATEMENTS.md) identifies the finite computations and 
 ## Paper and citation
 
 The [paper](paper/main.pdf) gives the proof in a printable form. The [LaTeX source](paper/main.tex) is included. Use GitHub’s **Cite this repository** button or [CITATION.cff](CITATION.cff) to cite the note. The proof, witness and supporting code were developed with OpenAI Codex.
+
+## Licenses and attribution
+
+Copyright © 2026 Yusuke Saito.
+
+| Material | License |
+|---|---|
+| Python and Lean source, Lake build and toolchain files, and GitHub Actions configuration | [MIT License](LICENSE) |
+| The research note (LaTeX and PDF), Markdown documentation, witness file and citation metadata | [Creative Commons Attribution 4.0 International](LICENSE-docs) |
+
+Suggested attribution for the research note: Yusuke Saito, *The maximum period of a ternary orientable sequence of order five* (2026), [source](https://github.com/retortpasta/ternary-orientable-sequence-5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

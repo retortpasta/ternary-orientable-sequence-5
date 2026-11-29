@@ -3,7 +3,8 @@ message: "If you use this proof or its verification code, please cite this repos
 type: software
 title: "The maximum period of a ternary orientable sequence of order five"
 authors:
-  - name: "retortpasta"
+  - given-names: "Yusuke"
+    family-names: "Saito"
     website: "https://github.com/retortpasta"
 date-released: 2026-11-29
 repository-code: "https://github.com/retortpasta/ternary-orientable-sequence-5"
@@ -13,6 +14,9 @@ abstract: >-
   both position and reading direction. A disjoint-omission argument gives an
   upper bound of 93, matching the previously known construction. An explicit
   witness and a second, integer-weight certificate support independent checks.
+license:
+  - MIT
+  - CC-BY-4.0
 keywords:
   - orientable sequences
   - combinatorics on words

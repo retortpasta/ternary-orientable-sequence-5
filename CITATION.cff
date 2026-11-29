@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this proof or its verification code, please cite this repository."
+type: software
+title: "The maximum period of a ternary orientable sequence of order five"
+authors:
+  - name: "retortpasta"
+    website: "https://github.com/retortpasta"
+date-released: 2026-11-29
+repository-code: "https://github.com/retortpasta/ternary-orientable-sequence-5"
+url: "https://github.com/retortpasta/ternary-orientable-sequence-5"
+abstract: >-
+  A research note on cyclic ternary words in which any five symbols identify
+  both position and reading direction. A disjoint-omission argument gives an
+  upper bound of 93, matching the previously known construction. An explicit
+  witness and a second, integer-weight certificate support independent checks.
+keywords:
+  - orientable sequences
+  - combinatorics on words
+  - position-location codes
+  - computer-assisted verification

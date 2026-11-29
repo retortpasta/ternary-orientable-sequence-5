@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The maximum period of a ternary orientable sequence of order five},pdfauthor={retortpasta}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\rev}{^{\mathrm R}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\title{The maximum period of a ternary orientable sequence of order five}
+\author{retortpasta}
+\date{29 November 2026}
+\begin{document}
+\begingroup
+\makeatletter
+\begin{center}
+{\LARGE \@title\par}\vspace{8pt}
+{\large \@author\par}\vspace{3pt}
+\@date
+\end{center}
+\makeatother
+\endgroup
+
+\begin{abstract}
+A ternary orientable cycle of order five identifies both a position and a direction from five consecutive symbols. A cycle of period 93 was known against an upper bound of 99. We prove that 93 is optimal. Of the 108 available reversal classes of five-letter words, fifteen disjoint sets each contain a class that a cycle must omit. An explicit cycle attains the resulting bound.
+\end{abstract}
+
+\section{Readings and reversal classes}
+
+Let $A=\{0,1,2\}$. For a cyclic word $s$ of length $L$, a position $i$ modulo $L$, and a direction $d\in\{-1,1\}$, write
+\[
+  W(i,d)=s_i\,s_{i+d}\,s_{i+2d}\,s_{i+3d}\,s_{i+4d}.
+\]
+The word is \emph{orientable of order five} if all $2L$ readings $W(i,d)$ are distinct. In particular, the least period of such a word is $L$. Mitchell and Wild constructed a cycle of period 93~\cite[Table~6]{MW-new}. Their subsequent table of bounds gives $93\le L_{\max}\le99$~\cite[Table~4]{MW-asymptotic}.
+
+\begin{theorem}
+The maximum period of a ternary orientable sequence of order five equals 93.
+\end{theorem}
+
+For a word $w$, let $w\rev$ be its reversal and write $[w]=\{w,w\rev\}$. A palindromic reading would agree with the reading from the other end in the opposite direction. There are $3^3$ palindromes among the $3^5$ five-letter words, leaving $(3^5-3^3)/2=108$ eligible reversal classes. Each orientable cycle of length $L$ uses exactly $L$ classes. Its forward readings are distinct, and if two were reversals then one would repeat a backward reading. Reading the cycle in both directions therefore yields both words of each used class.
+
+\section{Fifteen forced omissions}
+
+For $u\in A^4$, let $B(u)=\{[u0],[u1],[u2]\}$. Choose the fifteen prefixes in the following two families.
+\begin{align*}
+ U &= \{aaab : a,b\in A,\ a\ne b\}\ \cup\ \{0102,1210,2021\},\\
+ V &= \{abba : a,b\in A,\ a\ne b\}.
+\end{align*}
+
+\noindent\textbf{Balance at a prefix in $U$.}
+The first three letters of $u$ form a palindrome. Choosing $x$ equal to the last letter of $u$ makes $xu$ a palindrome. At most two incoming words can occur. Across both directed tours, the number of readings ending in $u$ equals the number beginning with $u$, since shifting the start one step along the tour pairs them. Distinctness of the readings now allows at most two outgoing words $ux$. Every used class contributes both orientations, so at least one candidate from $B(u)$ is absent.
+
+\newpage
+\noindent\textbf{Parity at a prefix in $V$.}
+Each $u=abba$ is palindromic. An occurrence starting at $i$ in direction $d$ pairs with the occurrence on the same four sites starting at $i+3d$ in direction $-d$. This fixed-point-free involution makes the number of readings beginning with $u$ even. There are only three possible extensions. At most two occur, and $B(u)$ again has a missing class.
+
+\noindent\textbf{Disjointness.}
+The set of three-letter suffixes of all words in $U\cup V$ is
+\[
+ T=\{001,002,110,112,220,221,102,210,021\}.
+\]
+No element of $T$ has its reversal in $T$. The middle three letters of an extension $ux$ belong to $T$, so no extension is a palindrome and no two of these extensions are reversals. Two extensions equal in the same direction have the same prefix and last letter. Hence the 45 extensions represent 45 different eligible classes. Since $|U|+|V|=9+6=15$, the fifteen missing classes are distinct. At most $108-15=93$ classes can be used.
+
+\section{A witness for equality}
+
+Concatenate the following three lines and join the last symbol back to the first.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{0000122220122120111201012201100}\\
+\texttt{1211020221111012001122200102202}\\
+\texttt{1020021210210020211212200010112}
+\end{tabular}
+\end{center}
+Each line has 31 symbols. Evaluating $W(i,d)$ gives 186 distinct words. Store the displayed word as a string \verb|s|. The following Python expression returns \verb|True|.
+\begin{verbatim}
+len({tuple(s[(i+d*j) % len(s)] for j in range(5))
+     for i in range(len(s)) for d in (-1, 1)}) == 2*len(s) == 186
+\end{verbatim}
+The example therefore attains the upper bound.\hfill$\square$
+
+\smallskip
+\noindent\textit{Reproducibility.} The \href{https://github.com/retortpasta/ternary-orientable-sequence-5}{companion repository} includes the raw witness and a Python verifier. The verifier checks the upper bound a second way using integer weights on reversal classes.
+
+\begin{thebibliography}{9}
+\bibitem{MW-new} C. J. Mitchell and P. R. Wild.
+New orientable sequences. \emph{Acta Informatica} \textbf{63}, article 14 (2026).
+\href{https://doi.org/10.1007/s00236-026-00528-z}{doi:10.1007/s00236-026-00528-z}.
+\bibitem{MW-asymptotic} C. J. Mitchell and P. R. Wild.
+Constructing orientable and negative orientable sequences with asymptotically optimal period.
+\href{https://arxiv.org/abs/2603.18646v2}{arXiv:2603.18646v2} (14 August 2026).
+\end{thebibliography}
+\end{document}

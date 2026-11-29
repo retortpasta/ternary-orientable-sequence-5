@@ -1,0 +1,5 @@
+name = "orientable"
+defaultTargets = ["Orientable"]
+
+[[lean_lib]]
+name = "Orientable"

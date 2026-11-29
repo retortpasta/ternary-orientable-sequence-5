@@ -1,43 +1,50 @@
-# 5文字で位置と向きを特定できる3記号の円形列
+# The maximum period of a ternary orientable sequence of order five
 
-**最大周期は93です。** 円周に `0, 1, 2` を並べ、どの地点からどちら向きに5文字読んでも、読んだ内容から地点と向きが一意に分かるようにします。これは3記号・位数5の orientable sequence（$\mathcal{OS}_3(5)$）です。
+**A ring labelled with three symbols can have at most 93 positions if five consecutive symbols must identify both the starting position and the reading direction. A ring with 93 positions attains the bound.**
 
-Mitchell と Wild は周期93の構成を発表し、2026年8月改訂の論文の表4には下限93・上限99を掲載しています。ここでは、どの円形列でも94文字以上は不可能であることを数え上げで証明し、上限を93に一致させます。英語の完全な証明と独立の検算法も収録しています。[論文の表4](https://arxiv.org/pdf/2603.18646v2#page=30) · [周期93を報告した論文](https://doi.org/10.1007/s00236-026-00528-z) · [Proof in English](PROOF.md)
+[日本語の解説](README.ja.md) · [Paper (PDF)](paper/main.pdf) · [Full proof](PROOF.md) · [Claim-by-claim verification](STATEMENTS.md)
 
-## 周期93の具体例
+[![Verify the certificates](https://github.com/retortpasta/ternary-orientable-sequence-5/actions/workflows/verify.yml/badge.svg)](https://github.com/retortpasta/ternary-orientable-sequence-5/actions/workflows/verify.yml)
 
-```text
-000012222012212011120101220110012110202211110120011222001022021020021210210020211212200010112
-```
+**Maintainer** — [retortpasta](https://github.com/retortpasta)  
+**First published** — 29 November 2026  
+**Status** — Research note, awaiting peer review.
 
-末尾の次は先頭です。たとえば先頭から右へ読むと `00001`、同じ地点から左へ読むと `02110` です。全93地点の左右を調べると、186通りの読み取りがすべて異なります。[具体例のテキスト](witness.txt)
+## Result and prior work
 
-## 94文字以上を排除する証明
+Write $s$ for a cyclic word of length $L$ over $\{0,1,2\}$. At each position $i$, take five consecutive symbols in direction $d$, where $d$ is $+1$ or $-1$ and all indices wrap around the ring. We require all $2L$ readings to be distinct.
 
-長さ5の語 $w$ と、その逆読みをまとめて1組と数えます。回文を使うと同じ5文字が逆方向にも現れます。使える組は $(3^5-3^3)/2=108$ 個です。長さ $L$ の有効な円形列は、このうち異なる $L$ 組を使います。
+Mitchell and Wild had already constructed a word of period 93. In Table 4 of their August 2026 preprint, the entry for three symbols and order five gives 93 as the largest known period and 99 as the upper bound. The contribution of this note is the matching upper bound of 93 for that entry. [Published construction](https://doi.org/10.1007/s00236-026-00528-z) · [Bounds, Table 4](https://arxiv.org/pdf/2603.18646v2#page=30)
 
-**少なくとも15組を必ず使い残します。** 次の15個の4文字語 $u$ を選び、それぞれに、末尾に1文字加えてできる3組 $[u0],[u1],[u2]$ を割り当てます。角括弧は逆読みの組を表します。
+| Result | Evidence |
+|---|---|
+| A period of 93 is attainable. | [One cyclic word](witness.txt) gives 186 different directed readings. |
+| Every period is at most 93. | [Counting proof](PROOF.md#upper-bound-by-disjoint-sets-of-forced-omissions). Every valid cycle omits at least 15 of the 108 eligible reversal classes. |
+| A second upper-bound calculation also gives 93. | [Integer weights](PROOF.md#independent-check-by-integer-weights). The 108 classes have total weight 54, a valid cycle uses at most 24, and each omitted class contributes at most 2. |
 
-| 選ぶ4文字語 | 個数 | 3組全部は使えない理由 |
-|---|---:|---|
-| $aaab$（$a\ne b$）、および `0102`、`1210`、`2021` | 9 | 最初の3文字は回文です。$u$ の前に1文字加える3通りのうち、末尾と同じ文字を加えたものは5文字の回文になるので、使えるのは2通りまで。円を両方向に一周して数えると、$u$ に入る回数と $u$ から出る回数が等しいため、後ろに続く3通りも使えるのは2通りまでです。 |
-| $abba$（$a\ne b$） | 6 | $u$ 自身が回文なので、ある方向で $u$ が現れるたびに、同じ4文字区間を逆向きに読んでも $u$ が現れます。両方向で数えた出現数は偶数。各5文字の読み取りは高々1回なので、3通りある続きのうち使えるのは2通りまでです。 |
+## Why 15 classes must be missing
 
-**この15件で同じ未使用の組を二重に数えることもありません。** 各 $u$ の末尾3文字を集めると、`001, 002, 110, 112, 220, 221, 102, 210, 021` です。この中には互いに逆読みになるものがありません。$ux$ と $vy$ が逆読みどうしなら、中央の3文字、すなわち $u$ と $v$ の末尾3文字も逆読みどうしになるはずです。したがって15個のグループは互いに素で、各グループから少なくとも1組ずつ、合計15組が欠けます。
+Group each five-letter word with its reversal. Palindromes identify two opposite readings, so only $(3^5-3^3)/2=108$ classes can be used. Fix the prefix `0001`. There are three possible extensions on the right. On the left, `10001` is a palindrome, leaving only two possible extensions. Across both tours of the ring every arrival at `0001` has a matching departure. Thus at least one of the classes represented by `00010`, `00011` and `00012` must be missing.
 
-以上より $L\le108-15=93$。上の具体例がこの上限に届くので、最大周期は93です。
+The proof chooses nine prefixes with this balance constraint and six more with a parity constraint. Their 15 groups of extensions are disjoint, so the omissions add, giving $L\le108-15=93$. [Proof of disjointness](PROOF.md#upper-bound-by-disjoint-sets-of-forced-omissions)
 
-## 検証する
+## Reproduce the result
 
-Python 3 の標準ライブラリで実行できます。
+From the repository root, run the following command with Python 3. It uses only the standard library.
 
 ```sh
 python3 verify.py
 ```
 
-プログラムは15個のグループの条件と非重複を再計算します。さらに別の重み付けで上限93を導き、最後に `witness.txt` を各地点から左右に直接読みます。期待する最後の2行は次のとおりです。
+The verifier reads the witness in both directions with wraparound, enumerates all 45 extensions of the 15 prefixes, and checks a second certificate by integer arithmetic. Its last two lines are:
 
 ```text
 Witness: period 93, distinct position-direction readings 186
 Exact maximum period: 93
 ```
+
+The [verification record](STATEMENTS.md) identifies the finite computations and the mathematical steps that apply to every possible cycle. The [Lean project](lean/) checks that the witness has 186 distinct readings, counts the 108 eligible classes and verifies the 45 distinct extensions of the selected prefixes. Its upper-bound lemma takes the per-prefix capacities as hypotheses. The [written proof](PROOF.md) derives those capacities for every cycle using balance and parity.
+
+## Paper and citation
+
+The [paper](paper/main.pdf) gives the proof in a printable form. The [LaTeX source](paper/main.tex) is included. Use GitHub’s **Cite this repository** button or [CITATION.cff](CITATION.cff) to cite the note. The proof, witness and supporting code were developed with OpenAI Codex.
